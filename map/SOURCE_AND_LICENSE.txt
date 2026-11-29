@@ -1,0 +1,34 @@
+Figure 1 facility location map
+
+Coordinate source: author-supplied GPS Coordinates for 10 facilities.xlsx,
+received 29 November 2026. Ten facility categories each have one easting and
+northing pair. facility_locations.csv preserves those numeric values and adds
+F01-F10 codes and geographic coordinates derived under the assumed CRS.
+Company names and WPP/CEC identifiers are absent. The original spreadsheet
+is not included in the public deposit. No facility identity was inferred
+from public company records.
+
+The source workbook does not specify a datum, projection, coordinate zone,
+positional accuracy, survey date or station-level SP/L identifiers. At the
+author's direction, WGS 84 / UTM zone 20N (EPSG:32620), metres, is explicitly
+ASSUMED for map construction. Derived longitude/latitude values are conditional
+on that assumption, not independently verified GPS measurements. Original
+decimal places are retained for reproducibility, not claimed survey precision.
+One supplied location represents each facility category, not every effluent
+station or receiving-water point. Symbols encode location only.
+
+Coastline source: GSHHG 2.3.6 distributed with basemap-data 2.0.0.
+Intermediate-resolution land polygons were clipped to 62.15 W--60.38 W,
+9.90 N--11.45 N. Source geometry uses longitude/latitude.
+GSHHG: https://www.soest.hawaii.edu/pwessel/gshhg/
+Basemap data: https://github.com/matplotlib/basemap/tree/develop/packages/basemap_data
+Coastline geometry is distributed under LGPL-3.0-or-later; the existing
+COPYING.txt and COPYING.LESSER.txt licence texts are retained.
+
+The main panel uses kilometre grid labels, a 5-km scale bar, north arrow and
+anonymous labels; the inset locates its extent within Trinidad and Tobago.
+No watershed, stream, flow path or contamination surface is inferred.
+Run python Map_Source/render_facility_map.py in the submission package,
+or python map/render_facility_map.py in the supplementary repository.
+The script writes Fig1.png/pdf/svg/eps in the parent directory.
+Dependencies: matplotlib and pyproj; no network access is required.

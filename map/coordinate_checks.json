@@ -1,0 +1,12 @@
+{
+  "source_rows": 10,
+  "map_points": 10,
+  "unique_codes": 10,
+  "source_numeric_values_exactly_preserved": true,
+  "all_points_within_retained_land_polygons_under_assumed_crs": true,
+  "max_projection_roundtrip_error_m": 6.984919309616089e-10,
+  "crs_assumed": "EPSG:32620",
+  "crs_independently_verified": false,
+  "author_authorized_assumed_crs_label": true,
+  "analytical_results_changed": false
+}

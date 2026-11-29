@@ -2,11 +2,12 @@
 
 Supplement to **Seasonal variability of effluent quality and estimated nominal daily loads: A management prioritisation framework for Trinidad and Tobago** (Koffka Khan, Winston Elibox and Shanta Ramnath), submitted to *Water, Air, & Soil Pollution*.
 
-Public supplementary revision through Reviewer 1, Comment 6.
+Public supplementary revision through Reviewer 1, Comment 6, with the author-supplied facility location map added on 29 November 2026.
 
 - [Online Resource 1: technical supplement](supplement/ESM_1.pdf), with Tables S1–S8 and Figures S1–S2.
 - Online Resource 2: the `analysis/`, `derived/`, `data/` and verification files in this repository. Use GitHub **Code → Download ZIP** for a local copy.
 - [Section 2.4 model/data guide](supplement/ESM_1.pdf): Section S3 maps the manuscript models and figures to their data and results.
+- [Main Figure 1: facility monitoring locations](map/Fig1.svg), with [category-coded coordinates](map/facility_locations.csv) and [coordinate provenance](map/SOURCE_AND_LICENSE.txt).
 - [Main Figure 2](figures/Main_Figure_2.pdf) and [its four-model plotted data](derived/figure2_model_comparison.csv). This was Figure 1 before insertion of the study-area map.
 
 ## Data and result map
@@ -54,8 +55,17 @@ Main Figure 2 (formerly Figure 1) now has four panels: seasonal HAC, seasonal Ma
 
 ## Reproducibility boundary
 
-The analysis-ready inputs are de-identified facility-month summaries. No original regulatory Excel workbooks, facility identities or exact sampling coordinates are published. Workbook-dependent scripts (`extract_recent.py`, `analyze_recent.py`, `benchmark_models.py`, `export_benchmark_inputs.py`) are supplied to document processing; they require authorised source workbooks and the original `artifact_tool` reader. They are not the public rerun entry point.
+The analysis-ready inputs are de-identified facility-month summaries. Original regulatory Excel workbooks, company names and permit identifiers are not published. The author-authorised map addition supplies one coordinate pair per facility category, labelled F01–F10; its WGS 84 / UTM zone 20N interpretation is explicitly assumed because the source workbook omits the CRS. These facility-level coordinates do not resolve every individual sampling station. Workbook-dependent scripts (`extract_recent.py`, `analyze_recent.py`, `benchmark_models.py`, `export_benchmark_inputs.py`) are supplied to document processing; they require authorised source workbooks and the original `artifact_tool` reader. They are not the public rerun entry point.
 
 The CSV runner does not reproduce the original-pH sensitivity, the 36-trajectory primary nominal-load family, November–December contrasts, regulatory-era comparisons or raw-data extraction. The 35 paired-flow trajectories are a separate reconstruction. The revised pH score is documented in main Section 2.2 and implemented by `severity` in `analysis/analyze_recent.py`. Agreement between models is shared-data sensitivity evidence, not independent replication.
 
 The original input/output CSVs and analysis scripts were recovered from the retained full-source archive and preserved byte-for-byte. The technical supplement retains Tables S1–S8 and Section S3. Reviewer 1 Comment 5 expands Figures S1–S2 from drinks alone to all eight eligible facilities, with matching captions, code, plotted data and verification. The previous drinks-only files remain available in the repository history. These updates introduce no new environmental observations or replacement manuscript estimates. `SHA256SUMS.txt` records the deposited file checksums. Original workbooks remain subject to EMA/data-owner/permit-holder authorisation and confidentiality conditions.
+
+## Reproduce the facility location map
+
+```sh
+python -m pip install -r map/requirements.txt
+python map/render_facility_map.py
+```
+
+The author supplied ten category-matched eastings/northings in a separate coordinate workbook. `map/facility_locations.csv` preserves those values and adds F01–F10 labels. WGS 84 / UTM zone 20N (EPSG:32620) is **assumed**, as authorised by the author; the source workbook supplies no datum, zone or positional accuracy. Converted longitude/latitude values are conditional on that assumption. The figure, Methods and caption disclose it. The map shows one supplied monitoring location per facility, with a category legend and an island-context inset. It is not a complete SP/L station inventory, a pollution-severity map or a hydrological attribution analysis. No company identity was inferred from a public register. Coordinate source metadata and checks are in `map/coordinate_metadata.json` and `map/coordinate_checks.json`; coastline attribution and licence texts are retained in `map/`. The original coordinate spreadsheet is not deposited. Existing analytical inputs, model outputs and supplementary Tables S1–S8/Figures S1–S2 are unchanged.

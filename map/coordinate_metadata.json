@@ -1,0 +1,19 @@
+{
+  "source_file": "GPS Coordinates for 10 facilities.xlsx",
+  "source_sha256": "46c2fd7ae983513ed52b6acb8a0cee871ff088c979fe3b167d6fa72468646b01",
+  "rows": 10,
+  "coordinate_columns": [
+    "Easting",
+    "Northing"
+  ],
+  "source_crs_specified": false,
+  "interpreted_crs": "EPSG:32620",
+  "crs_status": "WGS 84 / UTM zone 20N assumed for mapping; not specified in supplied workbook",
+  "location_scope": "One supplied location per facility category; no individual SP/L station crosswalk supplied",
+  "location_source": "Author-supplied coordinate workbook",
+  "source_values_preserved": true,
+  "coordinates_independently_surveyed": false,
+  "company_names_included": false,
+  "permit_numbers_included": false,
+  "crs_assumption_author_authorized": true
+}
