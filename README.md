@@ -2,12 +2,12 @@
 
 Supplement to **Seasonal variability of effluent quality and estimated nominal daily loads: A management prioritisation framework for Trinidad and Tobago** (Koffka Khan, Winston Elibox and Shanta Ramnath), submitted to *Water, Air, & Soil Pollution*.
 
-Public supplementary revision through Reviewer 1, Comment 5.
+Public supplementary revision through Reviewer 1, Comment 6.
 
 - [Online Resource 1: technical supplement](supplement/ESM_1.pdf), with Tables S1–S8 and Figures S1–S2.
 - Online Resource 2: the `analysis/`, `derived/`, `data/` and verification files in this repository. Use GitHub **Code → Download ZIP** for a local copy.
 - [Section 2.4 model/data guide](supplement/ESM_1.pdf): Section S3 maps the manuscript models and figures to their data and results.
-- [Main Figure 2](figures/Main_Figure_2.pdf) and [its plotted data](derived/figure2_source.csv). This was Figure 1 before insertion of the study-area map.
+- [Main Figure 2](figures/Main_Figure_2.pdf) and [its four-model plotted data](derived/figure2_model_comparison.csv). This was Figure 1 before insertion of the study-area map.
 
 ## Data and result map
 
@@ -21,7 +21,7 @@ Public supplementary revision through Reviewer 1, Comment 5.
 | GAM fits and derivatives for all eight eligible facilities | `supplement/figures/figureS1_all_facilities_gam.pdf` and `figureS2_all_facilities_derivative.pdf`; plotted data in `derived/all_facility_gam_plot_data.csv` | Figures S1–S2 |
 | Paired concentration/flow input | `derived/paired_flow_monthly_series.csv`: 1,168 rows | S1 and S3 |
 | 35 paired-flow trajectories | `derived/flow_adjusted_trends.csv` | Tables S4 and S6 |
-| Main Figure 2 | Seasonal-HAC estimate/interval columns in `erbi_model_benchmark.csv`; explicit subset in `figure2_source.csv` | Table S3 |
+| Main Figure 2 | Four models × eight facilities in `figure2_model_comparison.csv`, copied from `erbi_model_benchmark.csv` | Table S3 |
 
 ## Rerun the CSV benchmark
 
@@ -43,6 +43,14 @@ python analysis/all_facility_gam_figures.py --output reproduced_all_facility_fig
 ```
 
 Figures S1 and S2 cover biscuit, bread/cake, cigarette, catering, drinks, poultry, quarry and WWTP (296 observations). WTP has 12 observations, below the 18-observation threshold; concrete has no recent series. The script reuses the archived four-basis GAM and AICc/HAC(3) specification and verifies each model against the archived outputs before plotting. Bands use 8,000 coefficient draws and are simultaneous over each facility’s plotted grid separately, conditional on the selected model and penalties. They are not simultaneous across facilities, fit/derivative quantities or an uncountable continuum. These are model-shape displays, not residual diagnostic plots; Table S5 contains the numerical diagnostics. Plotted data and the verification JSON are included.
+
+## Reproduce the four-model main figure
+
+```sh
+python analysis/plot_model_comparison.py --output reproduced_model_comparison
+```
+
+Main Figure 2 (formerly Figure 1) now has four panels: seasonal HAC, seasonal Mann–Kendall/Sen, Hamed–Rao/Sen and penalised GAM. The common order and scale show all eight eligible facilities. The 32 plotted estimates and model-specific directional q values are copied from the archived Table S3 results; no models are refitted. HAC and GAM show the available unadjusted 95% intervals; no rank-test intervals are supplied in the archive, so none are invented. Filled markers indicate directional q < 0.05. The GAM effect is an annualised early–late contrast, not a constant slope; its joint smooth q is a separate test. The drinks joint smooth is supported although its directional contrast is not. `derived/figure2_source.csv` is retained unchanged as the historical HAC-only figure source. The current source is `derived/figure2_model_comparison.csv`; verification is in `verification/model_comparison_verification.json`.
 
 ## Reproducibility boundary
 

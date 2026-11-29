@@ -1,0 +1,11 @@
+{
+  "source": "derived/erbi_model_benchmark.csv",
+  "source_sha256": "030d52aafe7aeb1a3527b9d6e079d5937285f9e6160460e9836dea9e22a35862",
+  "plotted_rows": 32,
+  "eligible_facilities": 8,
+  "observations": 296,
+  "models_refitted": false,
+  "intervals": "Archived unadjusted 95% intervals only for HAC and GAM; rank-test intervals unavailable and not fabricated.",
+  "q_values": "Archived BH-adjusted directional q, corrected separately within each model across eight facilities. GAM joint smooth q is not encoded as directional support.",
+  "table_s3_values_changed": false
+}

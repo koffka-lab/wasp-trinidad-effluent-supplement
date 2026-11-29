@@ -1,0 +1,33 @@
+facility,n,model,effect_erbi_per_year,ci95_lower,ci95_upper,direction_q,direction_supported,archived_class,gam_joint_q,estimand
+Quarry,41,hac,0.0007734562986454646,-0.06404253929847915,0.06558945189577008,0.9813404080009384,False,no supported trend,,seasonal linear slope
+Bread/cake,35,hac,-0.0027375355643515786,-0.08890111780555358,0.08342604667685043,0.9813404080009384,False,no supported trend,,seasonal linear slope
+Cigarette,56,hac,-0.08301970546584023,-0.11620835427287199,-0.049831056658808465,2.520118578060429e-06,True,decline,,seasonal linear slope
+Poultry,35,hac,-0.11778045599992681,-0.2701053911067061,0.03454447910685249,0.17286772414198334,False,no supported trend,,seasonal linear slope
+Catering,18,hac,-0.14526818887017945,-0.24511453962956625,-0.04542183811079266,0.008700353728712008,True,decline,,seasonal linear slope
+Drinks,44,hac,-0.15796645637905093,-0.3001626627045083,-0.015770250053593532,0.04712910807284942,True,decline,,seasonal linear slope
+Biscuit,34,hac,-0.32713562901684035,-0.42475105981135763,-0.22952019822232306,2.034790861134034e-10,True,decline,,seasonal linear slope
+WWTP,33,hac,-0.8461725476709338,-0.994674023465711,-0.6976710718761565,4.67748199959247e-28,True,decline,,seasonal linear slope
+Quarry,41,seasonal_mk,0.0,,,1.0,False,no supported trend,,within-month Sen slope
+Bread/cake,35,seasonal_mk,0.029140939249561015,,,0.368323212592984,False,no supported trend,,within-month Sen slope
+Cigarette,56,seasonal_mk,-0.04854312662721805,,,0.0001549172820499156,True,decline,,within-month Sen slope
+Poultry,35,seasonal_mk,-0.13905699854294873,,,0.1393385541357781,False,no supported trend,,within-month Sen slope
+Catering,18,seasonal_mk,-0.2380118159812919,,,0.3726965165948445,False,no supported trend,,within-month Sen slope
+Drinks,44,seasonal_mk,-0.1080146464406031,,,0.04389354200649372,True,decline,,within-month Sen slope
+Biscuit,34,seasonal_mk,-0.2734899936234291,,,0.0001549172820499156,True,decline,,within-month Sen slope
+WWTP,33,seasonal_mk,-0.8281579451496325,,,5.4362769995680856e-05,True,decline,,within-month Sen slope
+Quarry,41,hamed_rao,0.0,,,0.963879152405388,False,no supported trend,,Sen slope
+Bread/cake,35,hamed_rao,-0.02736363454172253,,,0.7352403920837778,False,no supported trend,,Sen slope
+Cigarette,56,hamed_rao,-0.06716299497210917,,,2.4302787196915107e-05,True,decline,,Sen slope
+Poultry,35,hamed_rao,-0.1408923507036214,,,0.24168612516581792,False,no supported trend,,Sen slope
+Catering,18,hamed_rao,-0.20751438728082575,,,0.12554683632929042,False,no supported trend,,Sen slope
+Drinks,44,hamed_rao,-0.12471671159497799,,,0.17628374755768247,False,no supported trend,,Sen slope
+Biscuit,34,hamed_rao,-0.31076532504305165,,,0.00013250052183301443,True,decline,,Sen slope
+WWTP,33,hamed_rao,-0.7694889805287963,,,0.0013079323766489676,True,decline,,Sen slope
+Quarry,41,gam,-0.0002042362361130168,-0.0016901683069813031,0.0012816958347552697,0.7876255508540071,False,no supported trend,0.7433918033036211,annualised early-late contrast
+Bread/cake,35,gam,0.0002381807098711796,-0.0009029786458764233,0.0013793400656187825,0.7799718218720254,False,no supported trend,0.7433918033036211,annualised early-late contrast
+Cigarette,56,gam,-0.06962588869056743,-0.08954448212588532,-0.04970729525524954,1.952555954047321e-11,True,decline,1.9933472203934037e-13,annualised early-late contrast
+Poultry,35,gam,-0.0010537124461956092,-0.0029436291592766805,0.0008362042668854622,0.3659831140175694,False,no supported trend,0.7174415947827169,annualised early-late contrast
+Catering,18,gam,-0.10727286364875734,-0.15494234380348687,-0.059603383494027815,2.0609321119105348e-05,True,decline,5.878096379926766e-05,annualised early-late contrast
+Drinks,44,gam,-0.06857425102672075,-0.1444783761680712,0.007329874114629681,0.12256960744613377,False,non-monotonic,1.304993886890405e-06,annualised early-late contrast
+Biscuit,34,gam,-0.2549320350793584,-0.3146008786455689,-0.19526319151314792,4.455648708718264e-16,True,decline,1.3927821722905514e-21,annualised early-late contrast
+WWTP,33,gam,-0.7274611221213192,-0.9105348068563135,-0.5443874373863249,2.7177253812588153e-14,True,decline,8.798383839869056e-16,annualised early-late contrast
