@@ -1,0 +1,9 @@
+file,field,definition
+erbi_facility_month_series.csv,facility,Anonymised monitored facility descriptor.
+erbi_facility_month_series.csv,date,First day of the monitoring month (ISO 8601).
+erbi_facility_month_series.csv,erbi,Facility-month median of station-month mean regulatory severity over the stable panel.
+erbi_facility_month_series.csv,stable_panel,Parameters observed in at least 70% of available 2021-2025 facility-months.
+paired_flow_monthly_series.csv,concentration_mg_L,Facility-month median of paired station concentration; non-microbial analytes only.
+paired_flow_monthly_series.csv,flow_m3_d,Facility-month median of paired station daily flow.
+paired_flow_monthly_series.csv,nominal_load_kg_d,Facility-month median of station-level C*Q/1000; not a flow-integrated daily mass.
+paired_flow_monthly_series.csv,station_count,Number of station records contributing to the facility-month median.

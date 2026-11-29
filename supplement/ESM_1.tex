@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array,longtable}
+\usepackage{pdflscape}
+\usepackage{makecell}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{8pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supplementary Information}\par\vspace{8pt}
+{\large Seasonal variability of effluent quality and estimated nominal daily loads: A management prioritisation framework for Trinidad and Tobago}\par\vspace{6pt}
+Koffka Khan, Winston Elibox, and Shanta Ramnath
+\end{center}
+
+\section*{S1. Reproducibility and processing specification}
+The benchmark was conducted as a sensitivity analysis of the manuscript's pre-specified seasonal HAC model, not as a predictive model competition. The supplied Excel workbooks were read without modification through \texttt{artifact\_tool}. Workbook-level headers, station labels, dates, censored values, regulatory limits, and flow fields were harmonised using \texttt{extract\_recent.py}. Facility-month stable-panel ERBI series were created with \texttt{analyze\_recent.py}; Seasonal Mann--Kendall, Hamed--Rao/Sen, penalised GAM, and paired-flow analyses were run with \texttt{benchmark\_models.py}. HAC observation-lag, GAM-basis, and simultaneous-band sensitivities were generated with \texttt{sensitivity\_checks.py}. The source-to-result trace and de-identified analysis-ready monthly CSV files accompany the source package.
+
+The benchmark used records from January 2021 through December 2025. Parameters present in at least 70\% of available facility-months defined each stable panel; a station-month was retained when at least half of that panel was measured. A facility-month ERBI was the median of eligible station-month means. One analysis-ready facility-month series was generated for each facility and saved in \path{erbi_facility_month_series.csv}. The primary seasonal HAC, Seasonal Mann--Kendall/Sen, Hamed--Rao/Sen, and GAM analyses all consume that exact series, so differences among model classifications reflect model form rather than differences in extraction, aggregation, dates, or parameter panels. Actual sampling dates were retained in the elapsed-time and calendar-month covariates, but unobserved calendar months were not inserted as additional rows. Newey--West covariance and Hamed--Rao rank autocorrelation therefore count consecutive stored observations: observation lag 3 means three successive observed facility-month records and may span more than three calendar months where monitoring is interrupted.
+
+The paired-flow reconstruction retained only non-microbial analytes with positive co-recorded flow and at least 18 facility-months, including at least six positive loads. It recovered 35 of the 36 primary load trajectories. Cigarette O\&G had 14 separately reconstructable paired months and was excluded from the secondary FDR family. The facility-month median nominal load is neither a summed facility discharge nor production-normalised. In addition, the coefficient from a model conditioned on $\ln(Q)$ is a hydraulic sensitivity diagnostic, not an independently observed flow-free trend. HAC observation-lag sensitivity used observation lags 1, 3, and 6 for all eight eligible series and observation lag 12 only when at least 36 observations were available. GAM sensitivity compared four- and five-basis elapsed-time smooths; for drinks, simultaneous 95\% bands for the season-averaged fit and its derivative used 8,000 multivariate-normal coefficient draws from the HAC covariance. Software versions were Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, and statsmodels 0.14.6. The analysis-ready CSV files permit model reruns without the original workbook reader.
+
+\begin{table}[htbp]
+\caption{Benchmark-series metadata and stable parameter panels.}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+Facility & Effluent stations used & Stable 2021--2025 parameter panel & ERBI months & Archive flow complete (\%) \\
+\midrule
+Biscuit & SP1 production; SP2 sanitation & BOD5, COD, DO, FC, NH3-N, O\&G, TP, TSS, Temperature, pH & 34 & 91.8 \\
+Bread/cake & Production/SP1; Sanitation/SP1 & BOD5, COD, Chloride, DO, FC, NH3-N, O\&G, TP, TRC, TSS, Temperature, pH & 35 & 98.6 \\
+Cigarette & SP1--SP3 & BOD5, COD, FC, NH3-N, TSS, Temperature, pH & 56 & 97.7 \\
+Catering & SP1 & BOD5, COD, DO, O\&G, TSS, Temperature, pH & 18 & 100.0 \\
+Concrete & No 2021--2025 series & -- & 0 & 100.0 \\
+Drinks & SP2 & BOD5, DO, FC, NH3-N, Temperature, pH & 44 & 60.5 \\
+Poultry & SP1 & BOD5, FC, NH3-N, O\&G, TRC, TSS, Temperature, pH & 35 & 97.6 \\
+Quarry & L1--L3 & TSS, pH & 41 & 99.1 \\
+WWTP & SP1 & BOD5, DO, FC, NH3-N, TP, TRC, TSS, Temperature, pH & 33 & 45.3 \\
+WTP & SP3 & BOD5, DO, TRC, TSS, Temperature, pH & 12 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{End-of-pipe regulatory limits used to calculate severity.}
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Unit & Limit type & Threshold \\
+\midrule
+Temperature & $^\circ$C & Upper & 35 \\
+pH & pH units & Range & 6--9 \\
+Dissolved oxygen & mg L$^{-1}$ & Lower & 4 \\
+BOD$_5$ & mg L$^{-1}$ & Upper & 30 \\
+COD & mg L$^{-1}$ & Upper & 250 \\
+TSS & mg L$^{-1}$ & Upper & 50 \\
+Oil and grease & mg L$^{-1}$ & Upper & 10 \\
+NH$_3$--N & mg L$^{-1}$ & Upper & 10 \\
+Total phosphorus & mg L$^{-1}$ & Upper & 5 \\
+Faecal coliforms & counts (100 mL)$^{-1}$ & Upper & 400 \\
+Total residual chlorine & mg L$^{-1}$ & Upper & 1 \\
+Chloride & mg L$^{-1}$ & Upper & 250 \\
+Total petroleum hydrocarbons & mg L$^{-1}$ & Upper & 25 \\
+Iron & mg L$^{-1}$ & Upper & 1 \\
+Zinc & mg L$^{-1}$ & Upper & 0.3 \\
+Hexavalent chromium & mg L$^{-1}$ & Upper & 0.05 \\
+Lead & mg L$^{-1}$ & Upper & 0.1 \\
+\bottomrule
+\end{tabular}
+\parbox{0.94\textwidth}{\footnotesize Thresholds were taken from workbook end-of-pipe limit fields and checked against the supplied Water Pollution Rules schedule. pH and dissolved oxygen use the manuscript-specific symmetric and lower-limit severity functions.}
+\end{table}
+
+\clearpage
+\begin{landscape}
+\begin{longtable}{@{}p{23mm}p{45mm}p{39mm}p{39mm}p{45mm}p{19mm}@{}}
+\caption{Full facility-level ERBI statistical benchmark. Effects are annual ERBI changes; each method cell reports effect (95\% CI where available), FDR $q$, and classification.}\label{tab:s3}\\
+\toprule
+Facility ($n$) & Primary seasonal HAC & Seasonal MK/Sen & Hamed--Rao/Sen & Penalised GAM early--late contrast & GAM joint time $q$ \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{Table S3 continued}}\\
+\toprule
+Facility ($n$) & Primary seasonal HAC & Seasonal MK/Sen & Hamed--Rao/Sen & Penalised GAM early--late contrast & GAM joint time $q$ \\
+\midrule
+\endhead
+Biscuit (34) & -0.3271 (-0.4248, -0.2295); $<0.0001$; decline & -0.2735; $0.0002$; decline & -0.3108; $0.0001$; decline & -0.2549 (-0.3146, -0.1953); $<0.0001$; decline & $<0.0001$ \\
+Bread/cake (35) & -0.0027 (-0.0889, 0.0834); $0.981$; no trend & 0.0291; $0.368$; no trend & -0.0274; $0.735$; no trend & 0.0002 (-0.0009, 0.0014); $0.780$; no trend & $0.743$ \\
+Cigarette (56) & -0.0830 (-0.1162, -0.0498); $<0.0001$; decline & -0.0485; $0.0002$; decline & -0.0672; $<0.0001$; decline & -0.0696 (-0.0895, -0.0497); $<0.0001$; decline & $<0.0001$ \\
+Catering (18) & -0.1453 (-0.2451, -0.0454); $0.009$; decline & -0.2380; $0.373$; no trend & -0.2075; $0.126$; no trend & -0.1073 (-0.1549, -0.0596); $<0.0001$; decline & $<0.0001$ \\
+Drinks (44) & -0.1580 (-0.3002, -0.0158); $0.047$; definition-sensitive & -0.1080; $0.044$; decline & -0.1247; $0.176$; no trend & -0.0686 (-0.1445, 0.0073); $0.123$; non-monotonic & $<0.0001$ \\
+Poultry (35) & -0.1178 (-0.2701, 0.0345); $0.173$; no trend & -0.1391; $0.139$; no trend & -0.1409; $0.242$; no trend & -0.0011 (-0.0029, 0.0008); $0.366$; no trend & $0.717$ \\
+Quarry (41) & 0.0008 (-0.0640, 0.0656); $0.981$; no trend & 0.0000; $1.000$; no trend & 0.0000; $0.964$; no trend & -0.0002 (-0.0017, 0.0013); $0.788$; no trend & $0.743$ \\
+WWTP (33) & -0.8462 (-0.9947, -0.6977); $<0.0001$; decline & -0.8282; $<0.0001$; decline & -0.7695; $0.001$; decline & -0.7275 (-0.9105, -0.5444); $<0.0001$; decline & $<0.0001$ \\
+\bottomrule
+\end{longtable}
+\footnotesize Seasonal MK/Sen and Hamed--Rao/Sen effects are Sen slopes expressed per year. Every model uses the same saved facility-month series. The GAM contrast compares season-averaged fitted values in early and late windows. For drinks, the four-basis early--late contrast was unsupported while the joint smooth was significant; its derivative and basis sensitivities are reported in Figures S1--S2 and Table S8. The primary HAC classification for drinks retains the manuscript's stricter index-definition label.
+\end{landscape}
+
+\begin{landscape}
+\begin{table}[p]
+\caption{Flow-adjusted sensitivity for the six primary concordant load signals. Each model cell reports annual slope on the $\ln(1+x)$ scale, FDR $q$, and classification.}\label{tab:s4}
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}llrXXX@{}}
+\toprule
+Facility & Analyte & $n$ & Unadjusted nominal load & Flow-adjusted concentration & Flow-adjusted nominal load \\
+\midrule
+Biscuit & NH$_3$--N & 30 & -0.0689; $0.0007$; decline & -0.6933; $<0.0001$; decline & -0.0671; $0.002$; decline \\
+Bread/cake & TRC & 35 & -0.0351; $0.016$; decline & -0.0637; $0.0001$; decline & -0.0331; $<0.0001$; decline \\
+Cigarette & BOD$_5$ & 56 & -0.3811; $0.025$; decline & -0.4225; $<0.0001$; decline & -0.2829; $0.002$; decline \\
+Cigarette & NH$_3$--N & 49 & 0.0154; $<0.0001$; increase & 0.3458; $0.001$; increase & 0.0221; $<0.0001$; increase \\
+WWTP & BOD$_5$ & 27 & -1.3035; $0.0001$; decline & -1.2513; $<0.0001$; decline & -1.2397; $<0.0001$; decline \\
+WWTP & TRC & 18 & 1.4672; $0.003$; increase & 0.6564; $0.054$; no trend & 0.9819; $0.054$; no trend \\
+\bottomrule
+\end{tabularx}
+\parbox{0.96\linewidth}{\footnotesize All six signals retained direction. Five retained $q<0.05$ in both flow-adjusted concentration and load models. WWTP TRC remained positive but attenuated to $q=0.0540$ and $q=0.0541$, respectively. Because nominal load contains flow algebraically, the flow-adjusted load column is a hydraulic sensitivity diagnostic rather than an independently observed flow-free trajectory.}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{table}[p]
+\caption{Rank-test and GAM diagnostic quantities.}\label{tab:s5}
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}p{48mm} r r >{\raggedright\arraybackslash}X r r@{}}
+\toprule
+Facility & Seasonal MK months/pairs & Hamed--Rao factor; significant rank ACF & GAM window & GAM EDF & Time/month penalties & AICc & Joint $q$ \\
+\midrule
+Biscuit & 12/32 & 1.000; none & 12 & 3.63 & 0.100/10.000 & -7.29 & $<0.0001$ \\
+Bread/cake & 12/34 & 1.659; lag 1: 0.361 & 12 & 2.30 & 100.000/10.000 & -14.71 & $0.743$ \\
+Cigarette & 12/104 & 1.000; none & 12 & 4.38 & 0.100/10.000 & -24.25 & $<0.0001$ \\
+Catering & 4/8 & 1.805; lag 1: -0.483 & 6 & 1.96 & 0.100/100.000 & -18.55 & $<0.0001$ \\
+Drinks & 12/60 & 1.620; lag 1: 0.333 & 12 & 3.28 & 0.010/100.000 & 32.63 & $<0.0001$ \\
+Poultry & 12/34 & 1.680; lag 2: -0.408 & 12 & 1.28 & 100.000/100.000 & 39.19 & $0.717$ \\
+Quarry & 12/51 & 1.000; none & 12 & 1.34 & 100.000/100.000 & 8.26 & $0.743$ \\
+WWTP & 12/30 & 3.099; lag 1: 0.513, lag 2: 0.367, lag 3: 0.378 & 12 & 3.23 & 0.001/100.000 & 41.09 & $<0.0001$ \\
+\bottomrule
+\end{tabularx}
+\parbox{0.96\linewidth}{\footnotesize ``Months/pairs'' gives the number of calendar months with at least two observations and the number of within-month pairwise slopes. The Hamed--Rao factor multiplies the tie-corrected Mann--Kendall variance; only rank-autocorrelation lags exceeding the 95\% threshold are listed. EDF is total effective degrees of freedom.}
+\end{table}
+\end{landscape}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.94\textwidth]{figureS1_drinks_gam.pdf}
+\caption{Observed drinks-facility ERBI and the season-averaged four-basis penalised GAM smooth with a simultaneous 95\% band. The fitted temporal shape is interpreted jointly with the derivative in Figure S2; it is not evidence of a production mechanism.}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.94\textwidth]{figureS2_drinks_gam_derivative.pdf}
+\caption{Derivative of the drinks-facility season-averaged four-basis GAM fit with a simultaneous 95\% band. Intervals entirely below and above zero occur in different parts of the series, supporting a fitted non-monotonic pattern with decreasing and increasing phases. The timing and net early--late direction remain model-sensitive.}
+\label{fig:s2}
+\end{figure}
+
+\clearpage
+\begin{landscape}
+\scriptsize
+\begin{longtable}{@{}llr p{54mm} p{58mm} p{58mm}@{}}
+\caption{Full paired-flow sensitivity for 35 reconstructed 2021--2025 facility--parameter trajectories. Each model cell reports annual slope on the $\ln(1+x)$ scale, FDR $q$, and classification.}\label{tab:s6}\\
+\toprule
+Facility & Analyte & $n$ & Unadjusted nominal load & Flow-adjusted concentration & Flow-adjusted nominal load \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{Table S6 continued}}\\
+\toprule
+Facility & Analyte & $n$ & Unadjusted nominal load & Flow-adjusted concentration & Flow-adjusted nominal load \\
+\midrule
+\endhead
+Biscuit & BOD$_5$ & 30 & 0.2330; $0.679$; no trend & -0.1415; $0.281$; no trend & -0.1054; $0.528$; no trend \\
+Biscuit & COD & 30 & 0.0751; $0.891$; no trend & -0.3208; $0.007$; decline & -0.2690; $0.006$; decline \\
+Biscuit & NH$_3$--N & 30 & -0.0689; $0.0007$; decline & -0.6933; $<0.0001$; decline & -0.0671; $0.002$; decline \\
+Biscuit & O\&G & 30 & 0.1384; $0.790$; no trend & -1.1742; $0.009$; decline & -0.2179; $0.295$; no trend \\
+Biscuit & TP & 30 & 0.0331; $0.641$; no trend & -0.0868; $0.622$; no trend & -0.0031; $0.875$; no trend \\
+Biscuit & TSS & 30 & 0.3858; $0.499$; no trend & 0.0999; $0.657$; no trend & 0.1130; $0.681$; no trend \\
+Bread/cake & BOD$_5$ & 35 & -0.0577; $0.771$; no trend & -0.0339; $0.657$; no trend & -0.0235; $0.786$; no trend \\
+Bread/cake & COD & 35 & -0.0040; $0.973$; no trend & -0.0481; $0.564$; no trend & 0.0295; $0.681$; no trend \\
+Bread/cake & Chloride & 35 & 0.0612; $0.896$; no trend & 0.0713; $0.869$; no trend & 0.1045; $0.836$; no trend \\
+Bread/cake & NH$_3$--N & 35 & -0.0246; $0.773$; no trend & 0.0084; $0.914$; no trend & -0.0152; $0.836$; no trend \\
+Bread/cake & O\&G & 35 & -0.4941; $0.409$; no trend & -0.4456; $0.360$; no trend & -0.4568; $0.402$; no trend \\
+Bread/cake & TP & 35 & 0.0908; $0.676$; no trend & 0.3228; $<0.0001$; increase & 0.2522; $<0.0001$; increase \\
+Bread/cake & TRC & 35 & -0.0351; $0.016$; decline & -0.0637; $0.0001$; decline & -0.0331; $<0.0001$; decline \\
+Bread/cake & TSS & 35 & 0.2648; $0.261$; no trend & 0.2285; $0.038$; increase & 0.3008; $0.001$; increase \\
+Cigarette & BOD$_5$ & 56 & -0.3811; $0.025$; decline & -0.4225; $<0.0001$; decline & -0.2829; $0.002$; decline \\
+Cigarette & COD & 51 & 0.1791; $0.609$; no trend & -0.0844; $0.636$; no trend & -0.1021; $0.607$; no trend \\
+Cigarette & NH$_3$--N & 49 & 0.0154; $<0.0001$; increase & 0.3458; $0.001$; increase & 0.0221; $<0.0001$; increase \\
+Cigarette & TSS & 56 & -0.1455; $0.261$; no trend & -0.0736; $0.573$; no trend & -0.0782; $0.295$; no trend \\
+Catering & BOD$_5$ & 18 & -0.5763; $0.261$; no trend & 0.0857; $0.636$; no trend & 0.0816; $0.681$; no trend \\
+Catering & COD & 18 & -0.8749; $0.167$; no trend & -0.1462; $0.0009$; decline & -0.1475; $0.0007$; decline \\
+Catering & O\&G & 18 & -0.8715; $0.272$; no trend & -0.2043; $0.622$; no trend & -0.1694; $0.681$; no trend \\
+Catering & TSS & 18 & -0.7907; $0.261$; no trend & 0.0131; $0.914$; no trend & -0.0231; $0.872$; no trend \\
+Drinks & BOD$_5$ & 41 & 0.4601; $0.167$; no trend & 0.1620; $0.622$; no trend & 0.1629; $0.681$; no trend \\
+Drinks & NH$_3$--N & 41 & 0.0917; $0.261$; no trend & 0.0318; $0.715$; no trend & 0.0335; $0.691$; no trend \\
+Poultry & BOD$_5$ & 35 & 0.0948; $0.679$; no trend & -0.1221; $0.194$; no trend & -0.1220; $0.209$; no trend \\
+Poultry & NH$_3$--N & 35 & 0.4094; $0.167$; no trend & 0.1122; $0.636$; no trend & 0.1120; $0.681$; no trend \\
+Poultry & O\&G & 35 & -0.2224; $0.676$; no trend & -0.5381; $0.054$; no trend & -0.5319; $0.054$; no trend \\
+Poultry & TRC & 35 & 0.0136; $0.771$; no trend & 0.0130; $0.844$; no trend & 0.0048; $0.875$; no trend \\
+Poultry & TSS & 35 & 0.1491; $0.462$; no trend & -0.0391; $0.715$; no trend & -0.0389; $0.757$; no trend \\
+Quarry & TSS & 41 & -0.0896; $0.738$; no trend & 0.1030; $0.657$; no trend & -0.0943; $0.681$; no trend \\
+WWTP & BOD$_5$ & 27 & -1.3035; $0.0001$; decline & -1.2513; $<0.0001$; decline & -1.2397; $<0.0001$; decline \\
+WWTP & NH$_3$--N & 27 & -0.2636; $0.261$; no trend & -0.2027; $0.016$; decline & -0.2136; $0.015$; decline \\
+WWTP & TP & 27 & -0.5448; $0.641$; no trend & -0.3138; $0.618$; no trend & -0.4253; $0.681$; no trend \\
+WWTP & TRC & 18 & 1.4672; $0.003$; increase & 0.6564; $0.054$; no trend & 0.9819; $0.054$; no trend \\
+WWTP & TSS & 27 & -0.4522; $0.359$; no trend & -0.3569; $0.115$; no trend & -0.3657; $0.127$; no trend \\
+\bottomrule
+\end{longtable}
+\footnotesize FDR correction was applied separately across all 35 trajectories for each displayed model family. ``No trend'' means that the FDR-adjusted temporal coefficient was not supported at $q<0.05$.
+\end{landscape}
+
+
+\clearpage
+\begin{landscape}
+\begin{table}[p]
+\caption{Sensitivity of primary seasonal HAC classifications to covariance observation lag. Each cell reports FDR $q$ and classification.}
+\label{tab:s7}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lrrrrX@{}}
+\toprule
+Facility ($n$) & HAC(1) & HAC(3) & HAC(6) & HAC(12) & Interpretation \\
+\midrule
+Biscuit (34) & $<0.0001$; decline & $<0.0001$; decline & $<0.0001$; decline & -- & Stable decline across estimable observation lags \\
+Bread/cake (35) & 0.981; no trend & 0.981; no trend & 0.980; no trend & -- & No supported direction across tested specifications \\
+Cigarette (56) & $<0.0001$; decline & $<0.0001$; decline & $<0.0001$; decline & $<0.0001$; decline & Stable decline \\
+Catering (18) & 0.025; decline & 0.009; decline & 0.003; decline & -- & HAC decline retained; rank evidence remains limited \\
+Drinks (44) & 0.025; decline & 0.047; decline & 0.074; no trend & 0.096; no trend & Linear direction is observation-lag-sensitive \\
+Poultry (35) & 0.324; no trend & 0.173; no trend & 0.109; no trend & -- & No supported direction across tested specifications \\
+Quarry (41) & 0.981; no trend & 0.981; no trend & 0.980; no trend & 0.974; no trend & No supported direction across tested specifications \\
+WWTP (33) & $<0.0001$; decline & $<0.0001$; decline & $<0.0001$; decline & -- & Stable decline across estimable observation lags \\
+\bottomrule
+\end{tabularx}
+\parbox{0.96\linewidth}{\footnotesize Benjamini--Hochberg correction was applied separately within each observation-lag family. Lags count successive stored observations rather than elapsed calendar months. HAC(12) was estimated only for series with at least 36 observations to avoid a long-lag covariance estimate in the shortest records. The drinks label in the manuscript remains additionally sensitive to the ERBI pH definition.}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{table}[p]
+\caption{Sensitivity of penalised GAM classifications to elapsed-time basis dimension. Each model cell reports the early--late FDR $q$ and classification, followed by the joint time-smooth FDR $q$.}
+\label{tab:s8}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lXX>{\raggedright\arraybackslash}X@{}}
+\toprule
+Facility & Four-basis elapsed-time smooth & Five-basis elapsed-time smooth & Interpretation \\
+\midrule
+Biscuit & $<0.0001$; decline; joint $q<0.0001$ & $<0.0001$; decline; joint $q<0.0001$ & Stable decline \\
+Bread/cake & 0.780; no trend; joint $q=0.743$ & 0.729; no trend; joint $q=0.839$ & No supported direction across tested specifications \\
+Cigarette & $<0.0001$; decline; joint $q<0.0001$ & $<0.0001$; decline; joint $q<0.0001$ & Stable decline \\
+Catering & $<0.0001$; decline; joint $q<0.0001$ & $<0.0001$; decline; joint $q<0.001$ & GAM decline retained; short-series inference remains provisional \\
+Drinks & 0.123; no early--late trend; joint $q<0.0001$ & 0.019; decline; joint $q<0.0001$ & Net contrast is basis-sensitive; both fits contain decreasing and increasing derivative intervals \\
+Poultry & 0.366; no trend; joint $q=0.717$ & 0.366; no trend; joint $q=0.839$ & No supported direction across tested specifications \\
+Quarry & 0.788; no trend; joint $q=0.743$ & 0.729; no trend; joint $q=0.839$ & No supported direction across tested specifications \\
+WWTP & $<0.0001$; decline; joint $q<0.0001$ & $<0.0001$; decline; joint $q<0.0001$ & Stable decline \\
+\bottomrule
+\end{tabularx}
+\parbox{0.96\linewidth}{\footnotesize Both specifications used a four-basis cyclic month smooth, the same AICc penalty grid, HAC(3) covariance, and separate FDR correction across eight facilities. The simultaneous derivative bands shown in Figure S2 are based on the four-basis specification; the five-basis fit was checked separately and also yielded supported negative and positive derivative intervals.}
+\end{table}
+\end{landscape}
+
+\section*{S2. Source-to-result trace}
+\begin{enumerate}
+\item \texttt{extract\_recent.py}: reads workbook summary sheets, harmonises parameter and station labels, parses dates and censored values, removes structural all-zero unsampled rows, and constructs de-identified station-month records.
+\item \texttt{analyze\_recent.py}: applies regulatory severity functions, defines stable panels, aggregates station-month and facility-month ERBI, and reproduces the primary seasonal HAC model.
+\item \texttt{benchmark\_models.py}: runs seasonal Mann--Kendall/Sen, Hamed--Rao/Sen, penalised GAM--HAC, and paired-flow sensitivity analyses from the source workbooks and writes the benchmark result CSV files.
+\item \texttt{export\_benchmark\_inputs.py}: writes the facility-month ERBI and paired-flow monthly series used by the benchmark.
+\item \texttt{benchmark\_from\_csv.py}: reruns the benchmark from the de-identified monthly CSV files.
+\item \texttt{sensitivity\_checks.py}: reruns HAC observation-lag and GAM basis sensitivities, creates simultaneous drinks fit and derivative bands, and generates the revised vector trend and framework figures.
+\end{enumerate}
+The package includes the following derived files:
+\begin{itemize}
+\item \path{erbi_model_benchmark.csv}
+\item \path{flow_adjusted_trends.csv}
+\item \path{erbi_facility_month_series.csv}
+\item \path{paired_flow_monthly_series.csv}
+\item \path{benchmark_data_dictionary.csv}
+\item \path{hac_lag_sensitivity.csv}
+\item \path{gam_basis_sensitivity.csv}
+\end{itemize}
+The original workbooks are not duplicated in the source package and remain subject to the applicable Environmental Management Authority authorisation and permit-holder confidentiality conditions.
+
+
+\clearpage
+\section*{S3. Model, data and figure cross-reference guide}
+This guide accompanies main Methods Section 2.4. Online Resource 1 is this technical supplement; Online Resource 2 is the public code and data repository at \url{https://github.com/koffka-lab/wasp-trinidad-effluent-supplement}. Tables S1--S8 and Figures S1--S2 retain their analytical values. The repository README maps each output to its input and executable script.
+
+\subsection*{Shared ERBI observations and primary figure}
+The file \path{derived/erbi_facility_month_series.csv} contains 308 facility-month rows: 296 rows for the eight facilities with at least 18 observations and 12 WTP rows that are ineligible for the trend models. Concrete has no 2021--2025 rows. Each eligible facility's exact same saved dates and revised-ERBI values enter all four models. Table S1 gives the panels and sample sizes, Table S2 gives the analytical limits, and Table S3 gives the model summaries. These are repeated observations of individual facilities, not independent samples from replicated industrial sectors. Gaps are not filled with zeroes.
+
+The primary seasonal regression uses elapsed years, an intercept and annual sine/cosine terms, with Newey--West HAC covariance at observation lag 3 and finite-sample correction. Main Figure 2 (the former Figure 1 before the study map was inserted) plots its annual slope and unadjusted 95\% interval from the seasonal-HAC columns of Table S3. It does not plot an average across models. The repository file \path{derived/figure2_source.csv} supplies the eight plotted rows and the classification labels; the original benchmark columns are in \path{derived/erbi_model_benchmark.csv}. The model-specific classifications inform the interpretive labels, using shared observations rather than independent replication.
+
+\subsection*{Rank tests, GAM and sensitivity checks}
+Seasonal Mann--Kendall compares observations within calendar-month strata; its Sen estimate uses the corresponding within-month pairwise slopes. Hamed--Rao/Sen uses the saved series with rank-autocorrelation variance correction. Table S5 reports the informative months/pairs and the Hamed--Rao correction factors. Both procedures and the primary seasonal regression are implemented in \path{analysis/benchmark_from_csv.py}.
+
+The Gaussian penalised GAM uses separate cubic elapsed-time and cyclic month smooths with four basis functions each. Penalties are selected by AICc over the grid specified in main Section 2.4. The annualised early--late, season-averaged contrast and the joint time-smooth test answer different questions. Table S3 reports both; Table S5 gives the window lengths, effective degrees of freedom and selected penalties. Figure S1 shows the drinks observations and season-averaged fit; Figure S2 shows its derivative. Simultaneous 95\% bands use 8,000 coefficient draws. Table S7 gives HAC-lag sensitivity and Table S8 gives the four-/five-basis GAM sensitivity. The archived \path{analysis/sensitivity_checks.py} and corresponding CSV outputs document these checks.
+
+\subsection*{Paired-flow results and reproducibility boundary}
+Tables S4 and S6 use \path{derived/paired_flow_monthly_series.csv}, a separate station-paired concentration/flow aggregation containing 1,168 facility--parameter--month rows. The benchmark retains 35 eligible trajectories; this family differs from the 36 primary nominal-load trajectories. The CSV runner recalculates the eight ERBI and 35 paired-flow benchmarks without the source workbook reader. It does not recreate the raw-data extraction, original-pH comparison, 36-trajectory primary analysis, November--December contrasts or regulatory-era comparison. Archived workbook-dependent scripts document those earlier processing steps, but the restricted workbooks are not public. Co-recorded flow does not establish a shared discharge interval or a measured daily mass. Original and revised ERBI are defined in main Section 2.2; the public monthly inputs use the revised symmetric-pH definition.
+
+\end{document}
+

@@ -1,2 +1,45 @@
-# wasp-trinidad-effluent-supplement
-Supplementary methods, de-identified monthly inputs and reproducible model benchmarks for the Water, Air, &amp; Soil Pollution Trinidad effluent study.
+# Trinidad effluent study: public supplementary materials
+
+Supplement to **Seasonal variability of effluent quality and estimated nominal daily loads: A management prioritisation framework for Trinidad and Tobago** (Koffka Khan, Winston Elibox and Shanta Ramnath), submitted to *Water, Air, & Soil Pollution*.
+
+Public transparency update for Reviewer 1, Comment 2, 28 November 2026.
+
+- [Online Resource 1: technical supplement](supplement/ESM_1.pdf), with Tables S1–S8 and Figures S1–S2.
+- Online Resource 2: the `analysis/`, `derived/`, `data/` and verification files in this repository. Use GitHub **Code → Download ZIP** for a local copy.
+- [Section 2.4 model/data guide](supplement/ESM_1.pdf): Section S3 maps the manuscript models and figures to their data and results.
+- [Main Figure 2](figures/Main_Figure_2.pdf) and [its plotted data](derived/figure2_source.csv). This was Figure 1 before insertion of the study-area map.
+
+## Data and result map
+
+| Item | Data or result | Supplement location |
+|---|---|---|
+| Shared ERBI input | `derived/erbi_facility_month_series.csv`: 308 rows; 296 observations in eight eligible facilities, plus 12 ineligible WTP observations | S1; Tables S1–S2 |
+| Seasonal HAC, Seasonal MK/Sen, Hamed–Rao/Sen and GAM | `derived/erbi_model_benchmark.csv` | Table S3 |
+| Model diagnostics | Rank-test counts, rank autocorrelation, GAM windows, penalties, EDF and AICc | Table S5 |
+| HAC lag sensitivity | `derived/hac_lag_sensitivity.csv` | Table S7 |
+| GAM basis sensitivity | `derived/gam_basis_sensitivity.csv` | Table S8 |
+| Drinks GAM and derivative | `supplement/figures/figureS1_drinks_gam.pdf` and `figureS2_drinks_gam_derivative.pdf` | Figures S1–S2 |
+| Paired concentration/flow input | `derived/paired_flow_monthly_series.csv`: 1,168 rows | S1 and S3 |
+| 35 paired-flow trajectories | `derived/flow_adjusted_trends.csv` | Tables S4 and S6 |
+| Main Figure 2 | Seasonal-HAC estimate/interval columns in `erbi_model_benchmark.csv`; explicit subset in `figure2_source.csv` | Table S3 |
+
+## Rerun the CSV benchmark
+
+The recorded original environment is Python 3.13.5; pinned package versions are in `requirements.txt`.
+
+```sh
+python -m pip install -r requirements.txt
+python analysis/benchmark_from_csv.py --output reproduced
+```
+
+This reruns eight eligible ERBI series and 35 paired-flow trajectories. All four ERBI models consume each facility's same saved series. The files in `derived/` are the archived inputs and results; new runs write to `reproduced/`. Verification performed for this public deposit is recorded in `verification/README.md`.
+
+`analysis/sensitivity_checks.py` reads the same saved ERBI input and regenerates the lag/basis tables and diagnostic figures. It writes sensitivity CSVs under `derived/` and figures under `manuscript/figures/`; run it on a working copy if preserving the deposit files. It also generates historical main-figure layouts, which precede the present figure numbering and terminology. The archived supplement figures are retained for comparison.
+
+## Reproducibility boundary
+
+The analysis-ready inputs are de-identified facility-month summaries. No original regulatory Excel workbooks, facility identities or exact sampling coordinates are published. Workbook-dependent scripts (`extract_recent.py`, `analyze_recent.py`, `benchmark_models.py`, `export_benchmark_inputs.py`) are supplied to document processing; they require authorised source workbooks and the original `artifact_tool` reader. They are not the public rerun entry point.
+
+The CSV runner does not reproduce the original-pH sensitivity, the 36-trajectory primary nominal-load family, November–December contrasts, regulatory-era comparisons or raw-data extraction. The 35 paired-flow trajectories are a separate reconstruction. The revised pH score is documented in main Section 2.2 and implemented by `severity` in `analysis/analyze_recent.py`. Agreement between models is shared-data sensitivity evidence, not independent replication.
+
+The original input/output CSVs and analysis scripts were recovered from the retained full-source archive and preserved byte-for-byte. The technical supplement restores its core Tables S1–S8 and Figures S1–S2, aligns the title and author order with the current paper, and adds Section S3. These updates introduce no new environmental observations or replacement manuscript estimates. `SHA256SUMS.txt` records the deposited file checksums. Original workbooks remain subject to EMA/data-owner/permit-holder authorisation and confidentiality conditions.

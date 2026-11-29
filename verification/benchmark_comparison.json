@@ -1,0 +1,18 @@
+{
+  "erbi_model_benchmark.csv": {
+    "rows": 10,
+    "numeric_cells": 228,
+    "text_cells": 122,
+    "max_absolute_numeric_difference": 4.440892098500626e-16,
+    "differences": [],
+    "acf_serialization_roundoff_count": 3,
+    "acf_numeric_comparison_passed": true
+  },
+  "flow_adjusted_trends.csv": {
+    "rows": 35,
+    "numeric_cells": 875,
+    "text_cells": 210,
+    "max_absolute_numeric_difference": 0,
+    "differences": []
+  }
+}
