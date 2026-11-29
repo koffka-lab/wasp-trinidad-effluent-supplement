@@ -1,0 +1,97 @@
+{
+  "facilities": [
+    {
+      "facility": "Biscuit",
+      "n": 34,
+      "archived_model_match": true,
+      "alpha_time": 0.1,
+      "alpha_month": 10.0,
+      "min_covariance_eigenvalue": 3.201729138303505e-05,
+      "fit_critical_value": 2.539697825705101,
+      "derivative_critical_value": 2.4444840653455917
+    },
+    {
+      "facility": "Bread/cake",
+      "n": 35,
+      "archived_model_match": true,
+      "alpha_time": 100.0,
+      "alpha_month": 10.0,
+      "min_covariance_eigenvalue": 5.844440477264021e-08,
+      "fit_critical_value": 1.9944445910571007,
+      "derivative_critical_value": 2.450857750454016
+    },
+    {
+      "facility": "Cigarette",
+      "n": 56,
+      "archived_model_match": true,
+      "alpha_time": 0.1,
+      "alpha_month": 10.0,
+      "min_covariance_eigenvalue": 3.108582173181067e-05,
+      "fit_critical_value": 2.5997419104370447,
+      "derivative_critical_value": 2.453522400413423
+    },
+    {
+      "facility": "Catering",
+      "n": 18,
+      "archived_model_match": true,
+      "alpha_time": 0.1,
+      "alpha_month": 100.0,
+      "min_covariance_eigenvalue": 5.4524819905164976e-08,
+      "fit_critical_value": 2.4043254626799384,
+      "derivative_critical_value": 2.4407807673241133
+    },
+    {
+      "facility": "Drinks",
+      "n": 44,
+      "archived_model_match": true,
+      "alpha_time": 0.01,
+      "alpha_month": 100.0,
+      "min_covariance_eigenvalue": 9.42365217538714e-07,
+      "fit_critical_value": 2.591871471980476,
+      "derivative_critical_value": 2.4557580510678716
+    },
+    {
+      "facility": "Poultry",
+      "n": 35,
+      "archived_model_match": true,
+      "alpha_time": 100.0,
+      "alpha_month": 100.0,
+      "min_covariance_eigenvalue": 2.0455533092223311e-07,
+      "fit_critical_value": 1.9859986140712875,
+      "derivative_critical_value": 2.4718067750708483
+    },
+    {
+      "facility": "Quarry",
+      "n": 41,
+      "archived_model_match": true,
+      "alpha_time": 100.0,
+      "alpha_month": 100.0,
+      "min_covariance_eigenvalue": 1.867966061835579e-07,
+      "fit_critical_value": 1.9935826340772274,
+      "derivative_critical_value": 2.4854624208414022
+    },
+    {
+      "facility": "WWTP",
+      "n": 33,
+      "archived_model_match": true,
+      "alpha_time": 0.001,
+      "alpha_month": 100.0,
+      "min_covariance_eigenvalue": 5.396213325668157e-07,
+      "fit_critical_value": 2.5996151129293046,
+      "derivative_critical_value": 2.455773890648547
+    }
+  ],
+  "total_observations": 296,
+  "draws": 8000,
+  "seed": 20260620,
+  "fit_grid_points": 180,
+  "derivative_grid_points": 176,
+  "central_difference_step_years": 0.008333333333333333,
+  "band_scope": "within each facility and quantity over its plotted grid; not simultaneous across facilities or figures",
+  "conditioning": "selected four-basis model and AICc penalties; no penalty-selection uncertainty",
+  "excluded": {
+    "WTP": "12 observations, below the 18-observation threshold",
+    "Concrete": "no 2021\u20132025 series"
+  },
+  "python": "3.12.14"
+}
